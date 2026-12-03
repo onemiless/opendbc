@@ -501,7 +501,7 @@ static bool tesla_tx_hook(const CANPacket_t *msg) {
                        (msg->data[3] == tesla_stalk_template[3]);
     const bool counter = (msg->data[1] & 0xFU) == ((tesla_stalk_template[1] + 1U) & 0xFU);
     const bool new_window = (tesla_stalk_count == 0U) || (safety_get_ts_elapsed(now, tesla_stalk_window_ts) >= 10000000U);
-    const bool rate = (tesla_stalk_count == 0U) || (safety_get_ts_elapsed(now, tesla_stalk_tx_ts) >= 50000U);
+    const bool rate = (tesla_stalk_count == 0U) || (safety_get_ts_elapsed(now, tesla_stalk_tx_ts) >= 40000U);
     if ((!tesla_has_vehicle_bus && !tesla_ch_turn_signal) || !controls_allowed || !fresh || !clone || !counter ||
         ((turn != 2U) && (turn != 6U)) || (msg->data[0] != tesla_stalk_checksum(msg)) ||
         !rate || (!new_window && (tesla_stalk_count >= 30U))) {

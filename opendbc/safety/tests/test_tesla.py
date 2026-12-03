@@ -855,9 +855,15 @@ class TestTeslaNavStalk(unittest.TestCase):
     rx(self.frame(15))
     self.assertTrue(tx(self.frame(0, 6)))
     self.assertFalse(tx(self.frame(0, 6)))
-    # One clone per fresh frame, >=50 ms apart, at most 30 in a 10-second window.
+    # One clone per fresh frame, >=40 ms apart (SCCM sends 0x249 every ~49.5 ms), at most 30 in a 10-second window.
+    reset()
+    rx(self.frame(15))
+    self.assertTrue(tx(self.frame(0, 6)))
+    s.set_timer(1_039_999)
+    rx(self.frame(0))
+    self.assertFalse(tx(self.frame(1, 6)))
     for i in range(1, 31):
-      s.set_timer(1_000_000 + i * 50_000)
+      s.set_timer(1_000_000 + i * 40_000)
       rx(self.frame((15 + i) % 16))
       self.assertEqual(bool(tx(self.frame(i % 16, 6))), i < 30)
 
